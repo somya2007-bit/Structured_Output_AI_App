@@ -21,11 +21,11 @@ function App() {
 
   return (
     <div>
-      <h1>AI Assistant</h1>
+      <h1>Structured Output AI Assistant</h1>
 
       <input
         type="text"
-        placeholder="Ask something..."
+        placeholder="write your query..."
         value={question}
         onChange={(e) => setQuestion(e.target.value)}
       />
@@ -37,7 +37,7 @@ function App() {
       {loading && <p>Thinking...</p>}
 
       {answer && (
-        <div className="answer-card">
+        <div className="answer-box">
           <h2>{answer.topic}</h2>
 
           <p>{answer.summary}</p>
