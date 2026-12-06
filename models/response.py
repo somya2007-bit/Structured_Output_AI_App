@@ -1,10 +1,8 @@
 from pydantic import BaseModel
-from typing import List
+from typing import Any, Dict, List
 
 
 class AIResponse(BaseModel):
-    topic: str
-    summary: str
-    key_points: List[str]
-    examples: List[str]
-    difficulty: str
+    detected_type: str
+    schema: Dict[str, str]
+    data: List[Dict[str, Any]]

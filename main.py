@@ -3,9 +3,11 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from models.response import AIResponse
 from services.gemini_service import generate_ai_response
+from services.format_service import format_response
 
 
 app = FastAPI()
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["http://localhost:5173"],
@@ -22,9 +24,14 @@ def home():
     }
 
 
-@app.get("/ask", response_model=AIResponse)
-def ask(question: str):
+@app.get("/ask")
+def ask(question: str, output_format: str = "json"):
 
-    result = generate_ai_response(question)
+    result = generate_ai_response(question, output_format)
 
-    return result
+    formatted_result = format_response(
+        result,
+        output_format
+    )
+
+    return formatted_result
